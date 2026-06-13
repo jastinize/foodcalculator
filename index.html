@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Expenditure Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1f2937;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #374151;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      background: #0f766e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #115e59;
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      background: #ecfdf5;
+      border-left: 5px solid #0f766e;
+      border-radius: 8px;
+      font-size: 18px;
+      color: #064e3b;
+      display: none;
+    }
+
+    .formula {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Food Expenditure Prediction</h2>
+
+    <label for="income">Income (RM)</label>
+    <input type="number" id="income" placeholder="Enter income amount">
+
+    <label for="familySize">Family Size</label>
+    <input type="number" id="familySize" placeholder="Enter family size">
+
+    <button onclick="calculateFood()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="formula">
+      Model: Food = -1.118 + 0.148(Income) + 0.793(Family Size)
+    </div>
+  </div>
+
+  <script>
+    function calculateFood() {
+      const income = parseFloat(document.getElementById("income").value);
+      const familySize = parseFloat(document.getElementById("familySize").value);
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(income) || isNaN(familySize)) {
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "Please enter both income and family size.";
+        return;
+      }
+
+      const predictedFood = -1.118 + (0.148 * income) + (0.793 * familySize);
+
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = "Predicted Food Expenditure: <strong>RM " + predictedFood.toFixed(2) + "</strong>";
+    }
+  </script>
+
+</body>
+</html>
